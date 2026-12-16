@@ -1,0 +1,49 @@
+---
+import { skillCategories } from '../data/skills';
+import SectionHeader from './SectionHeader.astro';
+---
+
+<section id="skills" class="reveal-section border-b py-20 sm:py-24" style="border-color: var(--border-subtle);">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <SectionHeader
+      eyebrow="03 / Capabilities"
+      title="Technical Stack & Engineering Matrix"
+      description="Organized by architectural layer—from frontend state systems and microservices to deep learning, computer vision, and cloud infrastructure."
+    />
+
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        skillCategories.map((category, index) => (
+          <div
+            class:list={[
+              'surface-card rounded-2xl p-6',
+              index === 4 && 'sm:col-span-2 lg:col-span-2',
+            ]}
+          >
+            <div class="flex items-baseline justify-between gap-2">
+              <h3 class="text-base font-bold" style="color: var(--text-primary);">
+                {category.label}
+              </h3>
+              <span class="font-mono text-xs" style="color: var(--text-muted);">
+                {String(category.items.length).padStart(2, '0')}
+              </span>
+            </div>
+            <p class="mt-1.5 text-xs leading-relaxed" style="color: var(--text-secondary);">
+              {category.description}
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              {category.items.map((item) => (
+                <span
+                  class="rounded-lg border px-2.5 py-1 font-mono text-xs font-medium"
+                  style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

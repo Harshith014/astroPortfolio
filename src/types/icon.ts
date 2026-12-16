@@ -1,0 +1,17 @@
+export type IconName =
+  | 'github'
+  | 'linkedin'
+  | 'x'
+  | 'mail'
+  | 'phone'
+  | 'external'
+  | 'lock'
+  | 'copy'
+  | 'check'
+  | 'sun'
+  | 'moon'
+  | 'menu'
+  | 'close'
+  | 'arrow-up'
+  | 'arrow-right'
+  | 'sparkles';

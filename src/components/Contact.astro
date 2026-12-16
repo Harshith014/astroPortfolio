@@ -1,0 +1,249 @@
+---
+import { profile } from '../data/profile';
+import Icon from './Icon.astro';
+import SectionHeader from './SectionHeader.astro';
+---
+
+<section id="contact" class="reveal-section py-20 sm:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <SectionHeader
+      eyebrow="05 / Contact"
+      title="Let’s Build Something Impactful"
+      description="Open to Senior Full-Stack, Python/Backend, Computer Vision, and Generative AI engineering opportunities. Reach out directly or send a message below."
+    />
+
+    <div class="grid gap-8 lg:grid-cols-5">
+      <!-- Direct Contact Info -->
+      <div class="space-y-4 lg:col-span-2">
+        <div class="surface-card rounded-2xl p-5">
+          <p class="font-mono text-xs uppercase tracking-wider" style="color: var(--text-muted);">
+            Direct Email
+          </p>
+          <div class="mt-2 flex items-center justify-between gap-2">
+            <a
+              href={`mailto:${profile.email}`}
+              class="truncate text-sm font-semibold hover:underline"
+              style="color: var(--text-primary);"
+            >
+              {profile.email}
+            </a>
+            <button
+              type="button"
+              data-copy-value={profile.email}
+              aria-label="Copy email address"
+              class="copy-btn inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 font-mono text-xs cursor-pointer"
+              style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-secondary);"
+            >
+              <span data-copy-icon><Icon name="copy" class="h-3.5 w-3.5" /></span>
+              <span data-check-icon class="hidden text-emerald-500"><Icon name="check" class="h-3.5 w-3.5" /></span>
+              <span data-copy-label>Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="surface-card rounded-2xl p-5">
+          <p class="font-mono text-xs uppercase tracking-wider" style="color: var(--text-muted);">
+            Phone
+          </p>
+          <div class="mt-2 flex items-center justify-between gap-2">
+            <a
+              href={`tel:${profile.phone.replace(/\s+/g, '')}`}
+              class="font-mono text-sm font-semibold hover:underline"
+              style="color: var(--text-primary);"
+            >
+              {profile.phone}
+            </a>
+            <button
+              type="button"
+              data-copy-value={profile.phone}
+              aria-label="Copy phone number"
+              class="copy-btn inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 font-mono text-xs cursor-pointer"
+              style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-secondary);"
+            >
+              <span data-copy-icon><Icon name="copy" class="h-3.5 w-3.5" /></span>
+              <span data-check-icon class="hidden text-emerald-500"><Icon name="check" class="h-3.5 w-3.5" /></span>
+              <span data-copy-label>Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="surface-card rounded-2xl p-5">
+          <p class="font-mono text-xs uppercase tracking-wider" style="color: var(--text-muted);">
+            Profiles
+          </p>
+          <div class="mt-3 space-y-2.5">
+            {
+              profile.socials.map((social) => (
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-sm transition-colors"
+                  style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);"
+                >
+                  <span class="flex items-center gap-2.5 font-medium">
+                    <Icon name={social.icon} class="h-4 w-4" />
+                    <span>{social.label}</span>
+                  </span>
+                  <span class="font-mono text-xs" style="color: var(--text-muted);">
+                    {social.handle}
+                  </span>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Async Formspree Contact Form -->
+      <div class="surface-card rounded-2xl p-6 sm:p-8 lg:col-span-3">
+        <form
+          id="contactForm"
+          action={profile.formspreeEndpoint}
+          method="POST"
+          class="space-y-5"
+          novalidate
+        >
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="name" class="block text-xs font-semibold uppercase tracking-wider" style="color: var(--text-secondary);">
+                Name
+              </label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Your name"
+                required
+                autocomplete="name"
+                class="mt-2 w-full rounded-xl border px-4 py-3 text-sm transition-colors"
+                style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);"
+              />
+            </div>
+            <div>
+              <label for="email" class="block text-xs font-semibold uppercase tracking-wider" style="color: var(--text-secondary);">
+                Email
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="you@company.com"
+                required
+                autocomplete="email"
+                class="mt-2 w-full rounded-xl border px-4 py-3 text-sm transition-colors"
+                style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="message" class="block text-xs font-semibold uppercase tracking-wider" style="color: var(--text-secondary);">
+              Message
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              placeholder="Tell me about your role, system architecture challenge, or project..."
+              required
+              class="mt-2 w-full resize-y rounded-xl border px-4 py-3 text-sm transition-colors"
+              style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);"
+            ></textarea>
+          </div>
+
+          <div
+            id="form-status"
+            role="status"
+            aria-live="polite"
+            class="hidden rounded-xl border px-4 py-3 text-sm"
+          ></div>
+
+          <button
+            id="contact-submit"
+            type="submit"
+            class="inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto cursor-pointer"
+            style="background-color: var(--accent); color: #09090b;"
+          >
+            <span id="submit-label">Send Message</span>
+            <Icon name="arrow-right" class="h-4 w-4" />
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Copy-to-clipboard buttons
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-value]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const value = btn.dataset.copyValue;
+      if (!value) return;
+      try {
+        await navigator.clipboard.writeText(value);
+        const copyIcon = btn.querySelector('[data-copy-icon]');
+        const checkIcon = btn.querySelector('[data-check-icon]');
+        const label = btn.querySelector('[data-copy-label]');
+        copyIcon?.classList.add('hidden');
+        checkIcon?.classList.remove('hidden');
+        if (label) label.textContent = 'Copied';
+        window.setTimeout(() => {
+          copyIcon?.classList.remove('hidden');
+          checkIcon?.classList.add('hidden');
+          if (label) label.textContent = 'Copy';
+        }, 1800);
+      } catch {
+        // Clipboard permission denied; link still works natively
+      }
+    });
+  });
+
+  // Async Formspree submission (preserves draft input across tab switches)
+  const form = document.getElementById('contactForm') as HTMLFormElement | null;
+  const statusEl = document.getElementById('form-status');
+  const submitBtn = document.getElementById('contact-submit') as HTMLButtonElement | null;
+  const submitLabel = document.getElementById('submit-label');
+
+  const showStatus = (message: string, ok: boolean) => {
+    if (!statusEl) return;
+    statusEl.textContent = message;
+    statusEl.classList.remove('hidden');
+    statusEl.style.borderColor = ok ? 'rgba(16, 185, 129, 0.4)' : 'rgba(239, 68, 68, 0.45)';
+    statusEl.style.backgroundColor = ok ? 'rgba(16, 185, 129, 0.1)' : 'rgba(239, 68, 68, 0.1)';
+    statusEl.style.color = ok ? '#34d399' : '#f87171';
+  };
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      showStatus('Please fill in your name, a valid email address, and a message.', false);
+      return;
+    }
+
+    if (submitBtn) submitBtn.disabled = true;
+    if (submitLabel) submitLabel.textContent = 'Sending...';
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+
+      if (response.ok) {
+        form.reset();
+        showStatus('Thanks! Your message has been delivered — I will reply shortly.', true);
+      } else {
+        showStatus('Unable to send right now. Please email harshith2752@gmail.com directly.', false);
+      }
+    } catch {
+      showStatus('Network error while sending. Please email harshith2752@gmail.com directly.', false);
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+      if (submitLabel) submitLabel.textContent = 'Send Message';
+    }
+  });
+</script>

@@ -1,0 +1,160 @@
+---
+import { experienceEntries, type TrackCategory } from '../data/experience';
+import SectionHeader from './SectionHeader.astro';
+
+const tracks: { id: TrackCategory; label: string }[] = [
+  { id: 'all', label: 'All Impact' },
+  { id: 'fullstack', label: 'Full-Stack & MERN' },
+  { id: 'python', label: 'Python & APIs' },
+  { id: 'ai', label: 'AI / ML & GenAI' },
+];
+---
+
+<section id="experience" class="reveal-section border-b py-20 sm:py-24" style="border-color: var(--border-subtle);">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <SectionHeader
+        eyebrow="01 / Experience"
+        title="Production Engineering Track Record"
+        description="Filter highlights by specialization to inspect full-stack product delivery, Python microservices, or production AI/ML systems."
+      />
+
+      <div
+        class="mb-10 inline-flex flex-wrap gap-1.5 rounded-xl border p-1"
+        role="group"
+        aria-label="Filter experience by engineering track"
+        style="background-color: var(--bg-surface); border-color: var(--border-subtle);"
+      >
+        {
+          tracks.map((track, idx) => (
+            <button
+              type="button"
+              data-exp-filter={track.id}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class="exp-filter-btn rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer"
+              data-active={idx === 0 ? 'true' : 'false'}
+            >
+              {track.label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="relative space-y-6 before:absolute before:top-3 before:bottom-3 before:left-4 before:hidden before:w-px before:bg-[var(--border-subtle)] md:before:block">
+      {
+        experienceEntries.map((entry) => (
+          <article class="surface-card relative rounded-2xl p-6 sm:p-8 md:ml-10">
+            <span
+              class="absolute top-8 -left-[33px] hidden h-3 w-3 rounded-full border-2 md:block"
+              style="background-color: var(--accent); border-color: var(--bg-canvas);"
+              aria-hidden="true"
+            ></span>
+
+            <div class="flex flex-col justify-between gap-3 border-b pb-5 sm:flex-row sm:items-start" style="border-color: var(--border-subtle);">
+              <div>
+                <h3 class="text-xl font-bold tracking-tight" style="color: var(--text-primary);">
+                  {entry.company}
+                </h3>
+                <p class="mt-0.5 text-sm font-semibold" style="color: var(--accent);">
+                  {entry.roleTitle}
+                </p>
+                <p class="mt-2 max-w-2xl text-sm leading-relaxed" style="color: var(--text-secondary);">
+                  {entry.summary}
+                </p>
+              </div>
+              <div class="shrink-0 sm:text-right">
+                <span
+                  class="inline-block rounded-lg border px-3 py-1 font-mono text-xs font-medium"
+                  style="background-color: var(--bg-elevated); border-color: var(--border-subtle); color: var(--text-primary);"
+                >
+                  {entry.period}
+                </span>
+                <p class="mt-1.5 text-xs" style="color: var(--text-muted);">
+                  {entry.locationType}
+                </p>
+              </div>
+            </div>
+
+            <ul class="mt-5 grid gap-3 sm:grid-cols-2">
+              {entry.highlights.map((item) => (
+                <li
+                  data-exp-track={item.track}
+                  class="exp-highlight flex flex-col justify-between gap-2 rounded-xl border p-4"
+                  style="background-color: var(--bg-elevated); border-color: var(--border-subtle);"
+                >
+                  <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+                    {item.text}
+                  </p>
+                  <div class="flex items-center justify-between gap-2 pt-1">
+                    <span class="font-mono text-[11px] uppercase tracking-wider" style="color: var(--text-muted);">
+                      {item.track === 'fullstack'
+                        ? 'Full-Stack'
+                        : item.track === 'python'
+                          ? 'Python / APIs'
+                          : 'AI / ML / GenAI'}
+                    </span>
+                    {item.metric && (
+                      <span
+                        class="rounded-md px-2 py-0.5 font-mono text-[11px] font-semibold"
+                        style="background-color: var(--accent-soft); color: var(--accent);"
+                      >
+                        {item.metric}
+                      </span>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <div class="mt-5 flex flex-wrap gap-1.5">
+              {entry.stack.map((tech) => (
+                <span
+                  class="rounded-md border px-2.5 py-1 font-mono text-[11px]"
+                  style="background-color: var(--bg-surface); border-color: var(--border-subtle); color: var(--text-secondary);"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .exp-filter-btn {
+    color: var(--text-secondary);
+    background-color: transparent;
+  }
+
+  .exp-filter-btn[data-active='true'] {
+    background-color: var(--accent);
+    color: #09090b;
+  }
+</style>
+
+<script>
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('[data-exp-filter]');
+  const highlightItems = document.querySelectorAll<HTMLElement>('.exp-highlight');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.dataset.expFilter ?? 'all';
+
+      filterBtns.forEach((b) => {
+        const isMatch = b === btn;
+        b.dataset.active = String(isMatch);
+        b.setAttribute('aria-pressed', String(isMatch));
+      });
+
+      highlightItems.forEach((item) => {
+        const itemTrack = item.dataset.expTrack;
+        const visible = selected === 'all' || itemTrack === selected;
+        item.classList.toggle('hidden', !visible);
+      });
+    });
+  });
+</script>

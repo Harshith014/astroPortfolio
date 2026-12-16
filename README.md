@@ -1,55 +1,36 @@
-
----
-
 # astroPortfolio
 
-**astroPortfolio** is a dynamic and responsive personal portfolio website designed to showcase my skills, projects, and contact information. Built using **HTML**, **CSS**, **Bootstrap**, and **JavaScript**, this portfolio leverages modern web technologies and design principles to create an engaging user experience.
+Personal engineering portfolio for **Sai Harshith M** — Senior Full-Stack & AI Systems Engineer.
 
-## Live Link
+Rebuilt with **Astro 5**, **TypeScript**, and **Tailwind CSS v4**, compiling to a 100% static site deployed to **GitHub Pages** via GitHub Actions.
 
-[View Live Demo](https://harshith014.github.io/astroPortfolio/)
+## Live Site
 
-## Key Features
+[https://harshith014.github.io/astroPortfolio/](https://harshith014.github.io/astroPortfolio/)
 
-### Hero Section
-- The welcome page features my name and developer role, enhanced with **Particle.js** and **GSAP** animations, creating an eye-catching introduction.
+## Architecture & Features
 
-### Skills Section
-- This section displays my technical skills, accompanied by icons from **Font Awesome**. Each skill includes a progress bar implemented using **Bootstrap**, visually representing proficiency levels.
+- **Static Astro 5 + TypeScript:** Component-driven layout with typed data modules (`src/data/profile.ts`, `src/data/experience.ts`, `src/data/projects.ts`, `src/data/skills.ts`).
+- **Editorial Dark / Light Theme:** CSS design tokens with persisted theme toggle and `prefers-reduced-motion` support.
+- **Interactive Experience & Project Filtering:** Filter engineering highlights by specialization (`Full-Stack & MERN`, `Python & APIs`, `AI / ML & GenAI`) and inspect confidential enterprise flagship systems (`Nexus Core`, `CortexAI`, `VisionGuard`, `NeuraFlow`, `AgentSphere`, `VisionGuide`, `Chatmos`) alongside public open-source builds (`Affame`, `Chat Website`, `MCQ Assessment Portal`, `Quizz`).
+- **Async Contact & Accessibility:** Formspree `fetch()` submission with inline validation and status feedback, one-click email/phone copy buttons, semantic HTML5 landmarks, and JSON-LD `Person` metadata.
 
-### Projects Section
-- A carousel slider showcases my projects, complete with active effects and indicators for easy navigation. Each project entry includes buttons linking to the live demo and source code, allowing visitors to explore my work.
+## Local Development
 
-### Contact Section
-- The contact form allows users to reach out directly. JavaScript is employed to handle form actions, while the **Formspree** API facilitates seamless email delivery.
+```bash
+npm install
+npm run dev
+```
 
-### Back to Top Button
-- At the end of the page, a "Back to Top" button is implemented using JavaScript, featuring smooth scrolling functionality for easy navigation back to the top of the portfolio.
+To run type checks and generate the static production bundle in `dist/`:
 
-## Technologies Used
+```bash
+npm run check
+npm run build
+```
 
-- **HTML**: For structuring the content of the portfolio.
-- **CSS**: For styling and layout design.
-- **Bootstrap**: For responsive design and progress bars.
-- **JavaScript**: For interactive elements and animations.
-- **Font Awesome**: For scalable vector icons.
-- **Particle.js**: For creating particle animations in the hero section.
-- **GSAP**: For smooth animations and transitions.
+## GitHub Pages Deployment
 
-## Getting Started
+Pushes to `main` automatically trigger `.github/workflows/deploy.yml`, which builds the static Astro site (`withastro/action@v6`) and deploys `dist/` using `actions/deploy-pages@v4`.
 
-To run this project locally:
-
-1. **Clone the Repository**:
-
-   ```bash
-   git clone https://github.com/Harshith014/astroPortfolio.git
-   ```
-
-2. **Open the Project**:
-
-   Open the `index.html` file in your web browser to view the portfolio.
-
-
----
-
+In your GitHub repository settings, ensure **Settings -> Pages -> Build and deployment -> Source** is set to **GitHub Actions**.
